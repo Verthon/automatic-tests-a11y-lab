@@ -32,6 +32,34 @@ Read `llm.txt` from <https://github.com/rgfx/tailwind-llms/blob/main/tailwind-ll
 - **WCAG 2.0 AA compliant** - note in JSDoc
 - Write CORRECT components (user will break them later for testing)
 
+### Forms (Base UI)
+
+**Required structure:**
+
+```tsx
+<Form onSubmit={handleSubmit}>
+  <Field.Root name="fieldName">
+    <Field.Label>Label</Field.Label>
+    <Field.Control />
+    <Field.Error />
+  </Field.Root>
+</Form>
+```
+
+**Key rules:**
+
+- Always pass `name` to `<Field.Root>` (enables form submission)
+- Use `<Field.Label>` for accessible naming (required for a11y)
+- Use `<Field.Error />` without children for automatic validation messages
+- Use `<Fieldset.Root>` + `<Fieldset.Legend>` for grouped controls (radios, checkboxes)
+- Validation: Native HTML (`required`, `pattern`, etc.) or `validate` prop
+- Handle submission: `onSubmit` (manual preventDefault + FormData) or `onFormSubmit` (auto prevents, receives object)
+
+**Never:**
+
+- Skip labels (assistive tech requires them)
+- Forget `name` prop on Field.Root
+
 ### Code
 
 - TypeScript strict

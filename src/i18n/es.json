@@ -26,6 +26,7 @@
   "contact.form.email.label": "Correo Electrónico",
   "contact.form.email.placeholder": "tu.correo@ejemplo.com",
   "contact.form.inquiry.label": "Tipo de Consulta",
+  "contact.form.inquiry.ariaLabel": "Seleccionar tipo de consulta",
   "contact.form.inquiry.placeholder": "Selecciona el tipo de consulta",
   "contact.form.inquiry.general": "Consulta General",
   "contact.form.inquiry.problem": "Problema",
@@ -34,5 +35,6 @@
   "contact.form.message.label": "Mensaje",
   "contact.form.message.placeholder": "Tu mensaje",
   "contact.form.submit": "Enviar Mensaje",
-  "contact.form.success": "¡Mensaje enviado exitosamente!"
+  "contact.form.success": "¡Mensaje enviado exitosamente!",
+  "contact.form.success.ariaLabel": "¡Mensaje enviado exitosamente!"
 }

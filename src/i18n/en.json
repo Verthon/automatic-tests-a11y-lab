@@ -26,6 +26,7 @@
   "contact.form.email.label": "Email",
   "contact.form.email.placeholder": "your.email@example.com",
   "contact.form.inquiry.label": "Type of Inquiry",
+  "contact.form.inquiry.ariaLabel": "Select type of inquiry",
   "contact.form.inquiry.placeholder": "Select inquiry type",
   "contact.form.inquiry.general": "General Inquiry",
   "contact.form.inquiry.problem": "Problem",
@@ -34,5 +35,6 @@
   "contact.form.message.label": "Message",
   "contact.form.message.placeholder": "Your message",
   "contact.form.submit": "Send Message",
-  "contact.form.success": "Message sent successfully!"
+  "contact.form.success": "Message sent successfully!",
+  "contact.form.success.ariaLabel": "Message sent successfully!"
 }

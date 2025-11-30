@@ -128,7 +128,9 @@ export const ContactForm = () => {
           {t('contact.form.inquiry.label')}
         </Field.Label>
         <Select.Root name="inquiryType" items={inquiryOptions} required>
-          <Select.Trigger className="flex h-11 w-full items-center justify-between gap-3 rounded-md border border-gray-300 px-4 text-base text-gray-900 select-none transition-colors hover:border-gray-400 hover:bg-gray-50 focus-visible:border-blue-800 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-blue-800 data-popup-open:bg-gray-50 cursor-default">
+          <Select.Trigger
+            aria-label={t('contact.form.inquiry.ariaLabel')}
+            className="flex h-11 w-full items-center justify-between gap-3 rounded-md border border-gray-300 px-4 text-base text-gray-900 select-none transition-colors hover:border-gray-400 hover:bg-gray-50 focus-visible:border-blue-800 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-blue-800 data-popup-open:bg-gray-50 cursor-default">
             <Select.Value />
             <Select.Icon className="flex">▼</Select.Icon>
           </Select.Trigger>
@@ -181,7 +183,10 @@ export const ContactForm = () => {
       </button>
 
       {state.status === 'success' && (
-        <output className="p-4 bg-green-100 text-green-900 rounded-md text-base font-medium border border-green-300">
+        <output
+          aria-label={t('contact.form.success.ariaLabel')}
+          className="p-4 bg-green-100 text-green-900 rounded-md text-base font-medium border border-green-300"
+        >
           {t('contact.form.success')}
         </output>
       )}

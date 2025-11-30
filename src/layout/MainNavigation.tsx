@@ -35,7 +35,7 @@ export const MainNavigation = () => {
           {t('nav.logo')}
         </Typography>
       </Link>
-      <Box as="nav" direction="row" gap="6">
+      <Box direction="row" gap="6">
         <Link
           to={routesConfig.contact}
           className="text-gray-600 hover:text-gray-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 rounded"

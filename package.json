@@ -6,6 +6,8 @@
   "scripts": {
     "build": "rsbuild build",
     "dev": "rsbuild dev --open",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --headed",
     "lint:ox": "oxlint",
     "lint:es": "eslint",
     "lint:bi": "biome lint",
@@ -30,8 +32,10 @@
   },
   "devDependencies": {
     "@axe-core/cli": "4.11.0",
+    "@axe-core/playwright": "4.11.0",
     "@biomejs/biome": "2.3.5",
     "@eslint/js": "9.39.0",
+    "@playwright/test": "1.56.1",
     "@rsbuild/core": "1.6.4",
     "@rsbuild/plugin-react": "1.4.2",
     "@storybook/addon-a11y": "^10.0.7",
@@ -39,6 +43,7 @@
     "@storybook/addon-webpack5-compiler-swc": "^4.0.2",
     "@storybook/react-webpack5": "^10.0.7",
     "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "24.10.1",
     "@types/react": "19.2.4",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.0",
