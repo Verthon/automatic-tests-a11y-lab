@@ -3,6 +3,7 @@ import { Form } from '@base-ui-components/react/form';
 import { Field } from '@base-ui-components/react/field';
 import { Select } from '@base-ui-components/react/select';
 import { useLocale } from '../i18n/useLocale';
+import { useTimeout } from '../hooks/useTimeout';
 
 interface ContactFormData {
   name: string;
@@ -42,6 +43,11 @@ export const ContactForm = () => {
   const { t } = useLocale();
   const [state, dispatch] = useReducer(formReducer, { status: 'idle' });
 
+  useTimeout({
+    callback: () => dispatch({ type: 'RESET' }),
+    delayMs: state.status === 'success' ? 3000 : 0,
+  });
+
   const inquiryOptions = [
     { value: 'general', label: t('contact.form.inquiry.general') },
     { value: 'problem', label: t('contact.form.inquiry.problem') },
@@ -53,7 +59,6 @@ export const ContactForm = () => {
     <Form
       className="flex w-full max-w-2xl flex-col gap-6"
       errors={state.status === 'error' ? state.errors : {}}
-      onClearErrors={() => dispatch({ type: 'RESET' })}
       onSubmit={async (event) => {
         event.preventDefault();
         dispatch({ type: 'SUBMIT' });
@@ -87,14 +92,9 @@ export const ContactForm = () => {
 
         await new Promise((resolve) => setTimeout(resolve, 800));
 
-        console.log('Form submitted:', data);
         dispatch({ type: 'SUCCESS' });
 
         event.currentTarget.reset();
-
-        setTimeout(() => {
-          dispatch({ type: 'RESET' });
-        }, 3000);
       }}
     >
       <Field.Root name="name" className="flex flex-col items-start gap-2">

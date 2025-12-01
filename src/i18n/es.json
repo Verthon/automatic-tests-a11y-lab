@@ -36,5 +36,9 @@
   "contact.form.message.placeholder": "Tu mensaje",
   "contact.form.submit": "Enviar Mensaje",
   "contact.form.success": "¡Mensaje enviado exitosamente!",
-  "contact.form.success.ariaLabel": "¡Mensaje enviado exitosamente!"
+  "contact.form.success.ariaLabel": "¡Mensaje enviado exitosamente!",
+  "locale.selector.label": "Idioma",
+  "locale.selector.ariaLabel": "Seleccionar idioma",
+  "locale.en": "Inglés",
+  "locale.es": "Español"
 }

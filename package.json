@@ -20,10 +20,11 @@
     "audit": "python3 .a11y-audit/a11y-auditor/scripts/audit.py src/",
     "audit:watch": "nodemon --watch src --ext tsx,jsx --exec 'npm run audit'",
     "audit:json": "python3 .a11y-audit/a11y-auditor/scripts/audit.py src/ --json audit-report.json",
-    "audit:component": "python3 .a11y-audit/a11y-auditor/scripts/audit.py"
+    "audit:component": "python3 .a11y-audit/a11y-auditor/scripts/audit.py",
+    "test:browser": "vitest"
   },
   "dependencies": {
-    "@base-ui-components/react": "1.0.0-beta.4",
+    "@base-ui-components/react": "1.0.0-beta.7",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-intl": "7.1.14",
@@ -46,6 +47,8 @@
     "@types/node": "24.10.1",
     "@types/react": "19.2.4",
     "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "@vitest/browser-playwright": "4.0.14",
     "eslint": "9.39.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-oxlint": "1.28.0",
@@ -57,6 +60,8 @@
     "storybook": "^10.0.7",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.46.2"
+    "typescript-eslint": "8.46.2",
+    "vitest": "4.0.14",
+    "vitest-browser-react": "2.0.2"
   }
 }

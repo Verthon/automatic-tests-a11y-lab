@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, useContext, useState } from 'react';
 
-export type Locale = 'en';
+export type Locale = 'en' | 'es';
 
 interface LocaleContextValue {
   locale: Locale;

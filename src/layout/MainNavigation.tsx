@@ -3,6 +3,7 @@ import { Box } from '../design-system/Box/Box';
 import { Typography } from '../design-system/Typography/Typography';
 import { routesConfig } from '../routing/routesConfig';
 import { useLocale } from '../i18n/useLocale';
+import { LocaleSelector } from '../i18n/LocaleSelector';
 
 /**
  * Main navigation component with logo and contact link.
@@ -35,7 +36,7 @@ export const MainNavigation = () => {
           {t('nav.logo')}
         </Typography>
       </Link>
-      <Box direction="row" gap="6">
+      <Box direction="row" gap="6" alignItems="center">
         <Link
           to={routesConfig.contact}
           className="text-gray-600 hover:text-gray-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 rounded"
@@ -44,6 +45,7 @@ export const MainNavigation = () => {
             {t('nav.contact')}
           </Typography>
         </Link>
+        <LocaleSelector />
       </Box>
     </Box>
   );
