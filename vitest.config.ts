@@ -12,5 +12,6 @@ export default defineConfig({
       // https://vitest.dev/config/browser/playwright
       instances: [{ browser: "chromium" }, { browser: "webkit" }],
     },
+    setupFiles: ["src/test/setup.browser.ts"],
   },
 });

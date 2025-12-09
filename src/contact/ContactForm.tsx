@@ -59,6 +59,7 @@ export const ContactForm = () => {
     <Form
       className="flex w-full max-w-2xl flex-col gap-6"
       errors={state.status === 'error' ? state.errors : {}}
+      validationMode='onBlur'
       onSubmit={async (event) => {
         event.preventDefault();
         dispatch({ type: 'SUBMIT' });

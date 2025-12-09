@@ -1,27 +1,22 @@
 import { userEvent, page } from "vitest/browser";
-import { describe, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
 import { ContactContent } from "./ContactContent";
-import {
-  TestI18nProvider,
-  TestQueryProvider,
-  TestRouterProvider,
-} from "src/test/testProvider";
+import { TestProviders } from "../test/Providers";
 
-describe("ContactContent - header for application shell", () => {
-  it("should open the sidebar menu upon clicking on the hamburger menu", async () => {
-    render(
-      <TestQueryProvider>
-        <TestRouterProvider>
-          <TestI18nProvider>
-            <ContactContent />
-          </TestI18nProvider>
-        </TestRouterProvider>
-      </TestQueryProvider>
+describe("ContactContent - contact page", () => {
+  it("should show the error message for invalid mail right away (onBlur)", async () => {
+    await render(
+      <TestProviders>
+        <ContactContent />
+      </TestProviders>
     );
-    const hamburger = page.getByRole("button", { name: "Toggle menu" });
+    
+    const emailInput = page.getByLabelText(/email/i)
 
-    await userEvent.click(hamburger);
+    await userEvent.type(emailInput, 'invalid');
+
+    expect(emailInput).toBeInvalid();
   });
 });
